@@ -1,0 +1,55 @@
+name: DeepSleep
+options:
+  bundleIdPrefix: com.deepsleep
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.0"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  DeepSleep:
+    type: application
+    platform: iOS
+    sources:
+      - path: DeepSleep/Sources
+      - path: DeepSleep/Resources
+    settings:
+      base:
+        INFOPLIST_FILE: DeepSleep/Resources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.deepsleep.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    entitlements:
+      path: DeepSleep/Resources/DeepSleep.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
+        com.apple.developer.family-controls: true
+    info:
+      path: DeepSleep/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: DeepSleep
+        CFBundleName: DeepSleep
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSHealthShareUsageDescription: "DeepSleep needs access to your sleep data to analyze your sleep quality and provide personalized bedtime recommendations."
+        NSHealthUpdateUsageDescription: "DeepSleep may write sleep analysis data to help track your sleep schedule."
+        NSFamilyControlsUsageDescription: "DeepSleep needs access to screen time data to remind you to sleep when you've been using your device for too long."
